@@ -1,0 +1,6 @@
+# 逐字對齊管線。建議在 venv 內安裝 (Python 3.9–3.11)。
+# CPU 也能跑，小模型約即時 ~1x；有 NVIDIA GPU 會快很多。
+whisperx>=3.1.1
+# whisperx 會帶入 torch / faster-whisper / pyannote 等依賴。
+# 若 torch 安裝有問題，先依官方指引安裝對應平台的 torch:
+#   https://pytorch.org/get-started/locally/

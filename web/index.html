@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KTV 逐字歌詞 · learning-english-by-singing</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="stage">
+    <header class="topbar">
+      <h1>🎤 逐字 KTV 歌詞</h1>
+      <div class="loaders">
+        <label class="file-btn">
+          載入歌詞 (.json)
+          <input id="json-input" type="file" accept=".json" hidden />
+        </label>
+        <label class="file-btn">
+          載入音檔 (.mp3)
+          <input id="audio-input" type="file" accept="audio/*" hidden />
+        </label>
+        <button id="demo-btn" class="file-btn ghost">▶ 看範例效果</button>
+      </div>
+    </header>
+
+    <section id="lyrics" class="lyrics" aria-live="polite">
+      <p class="hint">載入 <code>data/song.json</code> 與對應 mp3，或點「看範例效果」。</p>
+    </section>
+
+    <footer class="controls">
+      <audio id="audio" controls></audio>
+      <div id="virtual-controls" class="virtual hidden">
+        <button id="v-play">⏯ 播放/暫停（範例）</button>
+        <span id="v-time">0.0s</span>
+      </div>
+    </footer>
+  </main>
+
+  <script src="player.js"></script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+:root {
+  --bg: #0b1020;
+  --panel: #141b33;
+  --text-dim: #6b7693;
+  --text: #e8edff;
+  --accent: #ffd23f;     /* 已唱到的掃光顏色 */
+  --accent2: #ff7eb6;
+  --upcoming: #8a93b2;   /* 還沒唱到 */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "PingFang TC", "Noto Sans CJK TC", system-ui, -apple-system, sans-serif;
+  background: radial-gradient(1200px 600px at 50% -10%, #1c2547 0%, var(--bg) 60%);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.stage {
+  max-width: 900px;
+  margin: 0 auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.topbar h1 { font-size: 20px; font-weight: 700; letter-spacing: 0.5px; }
+
+.loaders { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.file-btn {
+  cursor: pointer;
+  font-size: 13px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--panel);
+  border: 1px solid #2a3563;
+  color: var(--text);
+  transition: transform .12s ease, border-color .12s ease;
+}
+.file-btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+.file-btn.ghost { background: transparent; }
+
+/* 歌詞區 */
+.lyrics {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 40px 0;
+  overflow-y: auto;
+  text-align: center;
+  scroll-behavior: smooth;
+}
+.hint { color: var(--text-dim); }
+.hint code { color: var(--accent); }
+
+.line {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--upcoming);
+  opacity: 0.4;
+  transition: opacity .25s ease, transform .25s ease;
+  transform: scale(0.96);
+  max-width: 90%;
+}
+.line.active { opacity: 1; transform: scale(1.04); }
+.line.done { opacity: 0.55; }
+
+/* 逐字掃光: 底層暗字 + 上層亮字用 clip-path 控制寬度 */
+.word {
+  position: relative;
+  display: inline-block;
+  white-space: pre;
+  color: var(--upcoming);
+}
+.word .fill {
+  position: absolute;
+  left: 0; top: 0;
+  color: var(--accent);
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  /* 用 clip-path 由左往右揭露，產生掃光感 */
+  clip-path: inset(0 100% 0 0);
+  will-change: clip-path;
+  text-shadow: 0 0 18px rgba(255, 210, 63, 0.35);
+}
+.line.done .word { color: var(--accent); opacity: .8; }
+.line.done .word .fill { clip-path: inset(0 0 0 0); }
+
+/* 控制列 */
+.controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding-top: 16px;
+}
+audio { width: 100%; max-width: 520px; }
+.virtual { display: flex; align-items: center; gap: 12px; color: var(--text-dim); }
+.virtual button {
+  cursor: pointer; padding: 8px 16px; border-radius: 999px;
+  background: var(--accent); color: #20160a; border: 0; font-weight: 700;
+}
+.hidden { display: none !important; }
